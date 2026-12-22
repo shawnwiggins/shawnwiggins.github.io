@@ -4,6 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Shawn Wiggins, Mathematics instructor and Department Chairperson at City College of San Francisco. Current and upcoming courses, office, and contact information.">
   <title>Shawn Wiggins - City College of San Francisco</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
@@ -68,9 +70,11 @@
       top: 1rem;
     }
 
-    .nav-pills .nav-link.nav-sublink {
-      padding-left: 1.5rem;
-      font-size: 0.875rem;
+    /* Shorter photo on phones and tablets */
+    @media (max-width: 991.98px) {
+      .hero-photo {
+        max-height: 320px;
+      }
     }
   </style>
 
@@ -82,12 +86,12 @@
 
     <!-- Hero / bio row -->
     <div class="row flex-lg-row-reverse py-5">
-      <div class="col-10 col-sm-8 col-lg-6 d-none d-lg-flex align-items-stretch">
-        <img src="./img/shawn_bw.jpg" class="img-fluid w-100 h-100 object-fit-cover"
+      <div class="col-12 col-lg-6 d-flex align-items-stretch mb-4 mb-lg-0">
+        <img src="./img/shawn_bw.jpg" class="hero-photo img-fluid w-100 h-100 object-fit-cover"
           alt="Photo of Shawn Wiggins standing near the ocean" loading="lazy">
       </div>
-      <div class="col-md-6 col-lg-6">
-        <img class="pb-5" src="./img/CCSF LOGO.png" width="150px" alt="CCSF Logo">
+      <div class="col-12 col-lg-6">
+        <img class="pb-5" src="./img/ccsf-logo.png" width="150" alt="CCSF Logo">
         <h1 class="display-2 lh-1 mb-3">
           <a href="https://www.ccsf.edu/directory/shawn-wiggins" style="text-decoration: none;" target="_blank">
             Shawn Wiggins
@@ -101,7 +105,7 @@
         </p>
         <address>
           Office: <a href="https://maps.app.goo.gl/HMxEwEQzgS3HrqPy8" target="_blank">Batmale Hall</a> Room 756<br>
-          Email: <a href="mailto:swiggins@ccsf.edu" target="_blank">swiggins@ccsf.edu</a><br>
+          Email: <a href="mailto:swiggins@ccsf.edu">swiggins@ccsf.edu</a><br>
           LinkedIn: <a href="https://www.linkedin.com/in/shawnwiggins/" target="_blank">shawnwiggins</a>
         </address>
       </div>
@@ -112,62 +116,30 @@
 
       <!-- Sticky sidebar navigation -->
       <div class="col-lg-3 d-none d-lg-block">
-        <nav id="navbar" class="px-3 border-start position-sticky">
-          <nav class="nav nav-pills flex-column">
+        <nav id="navbar" class="px-3 border-start position-sticky" aria-label="Courses by semester">
+          <div class="nav nav-pills flex-column">
             <h2 class="fs-6 text-uppercase text-muted mb-2">Courses</h2>
 
-            <a class="nav-link mt-2" href="#fall-2026">Fall 2026</a>
-            <!--<a class="nav-link, nav-link disabled" href="#">Spring 2027</a>-->
             <a class="nav-link mt-2" href="#spring-2027">Spring 2027</a>
-          </nav>
+            <a class="nav-link mt-2" href="#fall-2027">Fall 2027</a>
+          </div>
         </nav>
       </div>
 
       <!-- Main content -->
       <div class="col-12 col-lg-9">
 
-        <!-- ── Fall 2026 ── -->
-        <div style="margin-bottom: 40px">
-          <h2 id="fall-2026">Fall 2026</h2>
-          <hr>
-          <div id="MATH-108-fall">
-            <h3 class="fs-2">MATH 108 Foundations of Data Science</h3>
-            <div class="pb-4">
-              <a href="https://www.ccsf.edu/academics/online-learning/online-classes" target="_blank">Online Hybrid</a>
-              | <a href="https://www.ccsf.edu/courses/fall-2026/foundations-data-science-70950"
-                target="_blank">CRN 70950</a>
-              | SEC 963
-              | <a href="https://maps.app.goo.gl/1Dwo3d8JJsJGavxBA" target="_blank">Chinatown/North Beach Center</a>
-              | Room 1405
-              | Wednesdays 6:10 – 8:25 pm
-            </div>
-            <h4>Catalog Description</h4>
-            <p>Foundations of Data Science combines an introductory look into the fundamental skills and concepts of
-              computer programming and inferential statistics with hands-on experience in analyzing datasets by using
-              common tools within the industry. Additionally, the course investigates ethical issues surrounding Data
-              Science, such as data privacy.</p>
-            <h4>Student Learning Outcomes</h4>
-            <ol>
-              <li>Communicate the statistical analysis of real world data using multiple representations such as
-                graphs, text, and tables, being mindful of concerns around data bias and privacy.</li>
-              <li>Write computer scripts to organize, produce visualizations, and numerically summarize data.</li>
-              <li>Infer population information using tools from inferential statistics based on random sample data
-                generated using computational techniques such as iteration.</li>
-              <li>Make predictions using machine learning techniques such as clustering and linear regression.</li>
-            </ol>
-            <a href="https://ccsf.instructure.com/courses/73393"><button class="btn btn-outline-dark" type="button" disabled>Canvas Shell</button></a>
-            <a href="https://ccsf.simplesyllabus.com/en-US/doc/fnl8moxf2/FALL-2026-MATH-108-963-Foundations-of-Data-Science?mode=view"><button class="btn btn-outline-dark" type="button" disabled>Syllabus</button></a>
-            <hr>
-            <h4>Course Format Summary</h4>
-            <p>For this online hybrid section, I will post lecture videos and textbook content on Canvas for you to review prior to our weekly in-person lab and discussion meeting. Credit for the discussion activities will only be given to those who attend in person.</p>
-          </div>
-        </div>
-        
+        <!-- Semester links for phones and tablets (sidebar is hidden there) -->
+        <nav class="nav nav-pills gap-2 mb-4 d-lg-none" aria-label="Courses by semester">
+          <a class="nav-link" href="#spring-2027">Spring 2027</a>
+          <a class="nav-link" href="#fall-2027">Fall 2027</a>
+        </nav>
+
         <!-- ── Spring 2027 ── -->
         <div style="margin-bottom: 40px">
           <h2 id="spring-2027">Spring 2027</h2>
           <hr>
-          <div id="MATH-108-fall">
+          <div id="MATH-108-spring">
             <h3 class="fs-2">MATH 108 Foundations of Data Science</h3>
             <div class="pb-4">
               <a href="https://www.ccsf.edu/academics/online-learning/online-classes" target="_blank">Online Hybrid</a>
@@ -192,13 +164,22 @@
                 generated using computational techniques such as iteration.</li>
               <li>Make predictions using machine learning techniques such as clustering and linear regression.</li>
             </ol>
-            <a href="#"><button class="btn btn-outline-dark" type="button" disabled>Canvas Shell (Available January 29th)</button></a>
-            <a href="#"><button class="btn btn-outline-dark" type="button" disabled>Syllabus (Available January 29th)</button></a>
+            <!-- To turn a button on: add href="...", and remove "disabled", role, and aria-disabled -->
+            <a class="btn btn-outline-dark disabled" role="link" aria-disabled="true">Canvas Shell (Available January 29th)</a>
+            <a class="btn btn-outline-dark disabled" role="link" aria-disabled="true">Syllabus (Available January 29th)</a>
             <hr>
             <h4>Course Format Summary</h4>
-            <p>For this online hybrid section, I will post lecture videos and textbook content on Canvas for you to review prior to our weekly in-person lab and discussion meeting. Credit for the discussion activities will only be given to those who attend in person.</p>
+            <p>For this online hybrid section, I will post lecture videos and textbook content on Canvas for you to review prior to our weekly in-person lab and discussion meeting. Credit for the discussion activities will only be given to those who attend in person. You are expected to bring a device (e.g., laptop) to the in-person meetings. If you need support with a device, explore our <a href="https://www.ccsf.edu/ram-resources/technology-borrow" target="_blank">Technology to Borrow program</a>.</p>
           </div>
         </div>
+
+        <!-- ── Fall 2027 ── -->
+        <div style="margin-bottom: 40px">
+          <h2 id="fall-2027">Fall 2027</h2>
+          <hr>
+        </div>
+
+      </div><!-- /main content -->
     </div><!-- /row -->
   </div><!-- /container -->
 
@@ -212,8 +193,21 @@
     const sectionIds = [...navLinks].map(link => link.getAttribute('href').slice(1));
     const sections   = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
 
+    let clicked = null; // semester just clicked; kept until the visitor scrolls
+
+    function setActive(id) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+
     function onScroll() {
-      const scrollY = window.scrollY + 80; // offset for sticky nav height
+      if (clicked) {
+        setActive(clicked);
+        return;
+      }
+
+      const scrollY = window.scrollY + 80; // switch slightly before a heading reaches the top
       let current = sections[0]?.id ?? '';
 
       for (const section of sections) {
@@ -222,11 +216,26 @@
         }
       }
 
-      navLinks.forEach(link => {
-        const isActive = link.getAttribute('href') === '#' + current;
-        link.classList.toggle('active', isActive);
-      });
+      // The last section may be too short to reach the top, so use the page bottom
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (window.scrollY > 0 && atBottom) {
+        current = sections[sections.length - 1]?.id ?? current;
+      }
+
+      setActive(current);
     }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        clicked = link.getAttribute('href').slice(1);
+        setActive(clicked);
+      });
+    });
+
+    // Scrolling by hand goes back to highlighting by position
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(type => {
+      window.addEventListener(type, () => { clicked = null; }, { passive: true });
+    });
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll(); // run once on load
